@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sons que Connecten</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #e8f4ff;
+            --bg-end: #c6e4ff;
+            --card-start: #f4fbff;
+            --card-end: #d8efff;
+            --accent: #2274e1;
+            --accent-soft: #58b4ff;
+            --dark: #0f1a38;
+            --text: #1c3144;
+            --shadow: rgba(34, 101, 164, 0.15);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top left, rgba(88, 180, 255, 0.25), transparent 25%),
+                        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1e90ff 0%, #55b7ff 100%);
+            color: white;
+            padding: 40px 20px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50% 50% 0 0;
+        }
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        header img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            letter-spacing: 0.04em;
+        }
+        header p {
+            margin: 10px auto 25px;
+            max-width: 680px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            opacity: 0.92;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+        }
+        .section-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px 20px;
+        }
+        section {
+            background: linear-gradient(145deg, var(--card-start), var(--card-end));
+            border-radius: 22px;
+            box-shadow: 0 18px 40px var(--shadow);
+            margin-bottom: 30px;
+            padding: 32px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .section-header h2 {
+            margin: 0;
+            color: var(--accent);
+            font-size: 1.8rem;
+            border-bottom: 3px solid rgba(34, 116, 225, 0.2);
+            padding-bottom: 8px;
+        }
+        p {
+            line-height: 1.75;
+            color: #2f4f72;
+        }
+        details {
+            margin-bottom: 18px;
+            border: 1px solid rgba(34, 116, 225, 0.2);
+            border-radius: 16px;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+        }
+        summary {
+            color: var(--accent);
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+            outline: none;
+        }
+        details[open] summary {
+            color: var(--dark);
+        }
+        details p,
+        details ul {
+            margin: 14px 0 0 0;
+            padding-left: 18px;
+            color: #33506a;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 22px;
+        }
+        .flip-card-container,
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            min-height: 200px;
+            perspective: 1100px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s ease;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 14px 30px rgba(4, 44, 97, 0.12);
+        }
+        .flip-card-front {
+            background: linear-gradient(135deg, #4ecdc4, #2b9ea9);
+        }
+        .flip-card-back {
+            background: linear-gradient(135deg, #1c2b65, #2e4f8a);
+            transform: rotateY(180deg);
+            font-size: 1rem;
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .team-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff, #d8efff);
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(34, 101, 164, 0.12);
+            padding: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(34, 101, 164, 0.2);
+        }
+        .team-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 18px;
+            border: 4px solid rgba(88, 180, 255, 0.5);
+        }
+        .team-card h3 {
+            color: var(--accent);
+            margin: 0 0 10px;
+        }
+        .video-section {
+            text-align: center;
+        }
+        .video-card {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(34, 101, 164, 0.14);
+        }
+        .video-card video,
+        .video-card iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+        }
+        footer {
+            background: linear-gradient(135deg, #3a6fb5 0%, #5b9ce5 100%);
+            color: white;
+            text-align: center;
+            padding: 24px 20px;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+        .footer-links {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .footer-links a {
+            color: #e6f7ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 760px) {
+            header {
+                padding: 30px 16px 22px;
+            }
+            header h1 {
+                font-size: 2.2rem;
+            }
+            section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="logo.png" alt="Logo SoundCards">
+            <h1>SoundCards</h1>
+            <p>Ajuda a persones amb dificultats per comunicar-se mitjançant un robot carregat de targetes intel·ligents.</p>
+            <nav>
+                <a href="#introduccion">Introducció</a>
+                <a href="#caracteristicas">Característiques</a>
+                <a href="#flipcards">Targetes</a>
+                <a href="#video">Vídeo</a>
+                <a href="#beneficios">Beneficis</a>
+                <a href="#equip">Equip</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section-wrapper">
+        <section id="introduccion">
+            <div class="section-header">
+                <h2>Introducció - Qui som?</h2>
+            </div>
+            <p>Som un grup de cuatre noies que ha dissenyat un projecte que consisteix en el desenvolupament d’un robot que permet ajudar, com un company més, a aquelles persones que els hi costa més comunicar-se o que, simplement, no ho poden fer per una discapacitat. Consisteix en unes targetes que el robot té ja memoritzades, perquè simplement quan la càmera les detecti expressi un so o un altre.</p>
+        </section>
+
+        <section id="caracteristicas">
+            <div class="section-header">
+                <h2>Característiques Principals</h2>
+            </div>
+            <details>
+                <summary>Funcionament Senzill i Divertit</summary>
+                <p>El producte funciona de forma molt senzilla i divertida, amb unes targetes creades anteriorment per nosaltres i que té ja après el robot. Quan el robot detecti una targeta, emetre el soroll corresponent amb el qual s’ha programat, fent així que expressi una emoció o una altra.</p>
+                <p>Informació addicional: Les targetes són fàcils de crear i personalitzar, permetent adaptar-les a les necessitats individuals de cada usuari.</p>
+            </details>
+            <details>
+                <summary>Targetes Memoritzades</summary>
+                <p>El robot utilitza targetes predefinides que detecta mitjançant la seva càmera, associant cada una a un so específic per facilitar l'expressió d'emocions o necessitats.</p>
+                <p>Informació addicional: La detecció és ràpida i precisa, gràcies a la tecnologia de visió per computador integrada.</p>
+            </details>
+            <details>
+                <summary>Procés de Desenvolupament</summary>
+                <p>Per crear-ho hem seguit un procés que inclou el pensament de la idea principal, la programació amb el robot, la creació de les targetes i l’ensenyament al robot, perquè sàpiga que fer en el moment indica.</p>
+                <p>Informació addicional: Hem utilitzat eines de programació accessibles per assegurar que el projecte sigui replicable i escalable.</p>
+            </details>
+        </section>
+
+        <section id="flipcards">
+            <div class="section-header">
+                <h2>Exemples de Targetes</h2>
+            </div>
+            <p>Passa el ratolí per sobre les targetes per veure el so associat.</p>
+            <div class="flip-card-container">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">😊</div>
+                        <div class="flip-card-back">So de felicitat</div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">😢</div>
+                        <div class="flip-card-back">So de tristesa</div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">😡</div>
+                        <div class="flip-card-back">So d'ira</div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">😲</div>
+                        <div class="flip-card-back">So de sorpresa</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="beneficios">
+            <div class="section-header">
+                <h2>Beneficis i Impacte</h2>
+            </div>
+            <p>La nostra idea respon a dos eixos, al d’art i creativitat i al d’equitat i inclusió. Promou la incorporació i comunicació entre els que més li costa amb els altres.</p>
+            <details>
+                <summary>Beneficis Detallats</summary>
+                <ul>
+                    <li>Fomenta la creativitat a través del disseny de targetes i sons.</li>
+                    <li>Promou la inclusió i equitat per a persones amb discapacitats comunicatives.</li>
+                    <li>Facilita l'expressió d'emocions de manera divertida i accessible.</li>
+                    <li>Millora la interacció social i el benestar emocional.</li>
+                </ul>
+                <p>Informació addicional: Aquest projecte contribueix a una societat més inclusiva, reduint barreres de comunicació i promovent la diversitat.</p>
+            </details>
+        </section>
+
+        <section id="video">
+            <div class="section-header">
+                <h2>Vídeo del Projecte</h2>
+            </div>
+            <div class="video-section">
+                <div class="video-card">
+                    <video controls poster="video-poster.jpg">
+                        <source src="VIDEO SOUDCARDS.mp4" type="video/mp4">
+                        El teu navegador no suporta aquest reproductor. Pots veure el vídeo <a href="video.mp4" target="_blank">aquí</a>.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <section id="equip">
+            <div class="section-header">
+                <h2>El Nostre Equip</h2>
+            </div>
+            <div class="team-container">
+                <div class="team-card">
+                    <img src="maria.png" alt="María">
+                    <h3>María</h3>
+                    <p>Dissenyadora de targetes i creativa.</p>
+                </div>
+                <div class="team-card">
+                    <img src="ariadna.png" alt="Ariadna">
+                    <h3>Ariadna</h3>
+                    <p>Programadora del robot i recerca dels sons.</p>
+                </div>
+                <div class="team-card">
+                    <img src="lara.png" alt="Lara">
+                    <h3>Lara</h3>
+                    <p>Dissenyadora de targetes i creativa.</p>
+                </div>
+                <div class="team-card">
+                    <img src="lamia.png" alt="Lamia">
+                    <h3>Lamia</h3>
+                    <p>Responsable dels documents i de la programació del robot.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SoundCards. Tots els drets reservats.</p>
+        <div class="footer-links">
+            <a href="https://docs.google.com/document/d/1leCUZ0yzwKIHq5SvvqMHHLjD3aUu8FdbZuDle85xzlM/edit?usp=sharing" target="_blank">Document addicional</a>
+            <a href="https://docs.google.com/document/d/14a8JWOIyrCRbpPy-4XXr41C1ljJpE5xMvTK_d0P77_4/edit?usp=sharing" target="_blank">Document principal</a>
+        </div>
+    </footer>
+</body>
+</html>
